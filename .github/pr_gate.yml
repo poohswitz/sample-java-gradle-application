@@ -24,8 +24,10 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Setup Gradle
+      - name: Setup Gradle & Validate Wrapper
         uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
 
       - name: Build and test
         run: ./gradlew check
